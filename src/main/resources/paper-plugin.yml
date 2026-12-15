@@ -1,0 +1,51 @@
+name: uxmLang
+version: '${version}'
+main: com.uxplima.lang.bootstrap.LangPlugin
+loader: com.uxplima.lang.bootstrap.LangLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'One language per player, kept for the whole network.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmlang.use:
+    description: Choose the language you read this server in
+    default: true
+
+  uxmlang.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmlang.admin.get:
+    description: Read which language a player has chosen
+    default: op
+  uxmlang.admin.set:
+    description: Set the language a player reads
+    default: op
+  uxmlang.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmlang.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmlang.admin.reload:
+    description: Read the configuration and the language files again
+    default: op
