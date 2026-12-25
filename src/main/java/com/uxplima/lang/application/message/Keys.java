@@ -74,6 +74,7 @@ public enum Keys implements MessageKey {
     DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
     DOCTOR_CHECK_CONTENT("admin.doctor.check.content", "content"),
     DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
     DOCTOR_STORAGE_SILENT(
             "admin.doctor.storage.silent", "the storage did not answer, so chosen languages are not saved"),
     DOCTOR_CONTENT_NONE(
