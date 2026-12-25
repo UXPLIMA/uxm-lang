@@ -21,10 +21,7 @@ import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.language.LanguageChoices;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(
-        value = LanguageCommand.KEY,
-        fallbackName = "lang",
-        description = "Choose the language you read this server in")
+@FromConfig(value = LanguageCommand.KEY, fallbackName = "lang", description = "Open the language menu")
 @Permission("uxmlang.use")
 public final class LanguageCommand {
 
@@ -60,10 +57,7 @@ public final class LanguageCommand {
         say(player);
     }
 
-    @FromConfig(
-            value = "list",
-            fallbackName = "list",
-            description = "Say what this player reads now, and what else there is")
+    @FromConfig(value = "list", fallbackName = "list", description = "Show your language and the ones you can pick")
     @PlayerOnly
     public void list(Sender sender) {
         say(player(sender));
@@ -76,10 +70,7 @@ public final class LanguageCommand {
                 player, Keys.LANGUAGE_CHOICES, Text.component("languages", reports.list(player, choices.available())));
     }
 
-    @FromConfig(
-            value = "set",
-            fallbackName = "set",
-            description = "Read the server in one language, whatever the client is set to")
+    @FromConfig(value = "set", fallbackName = "set", description = "Choose the language you read the server in")
     @PlayerOnly
     public void set(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
         Player player = player(sender);
@@ -104,10 +95,7 @@ public final class LanguageCommand {
         reports.reportChanged(player, locale);
     }
 
-    @FromConfig(
-            value = "reset",
-            fallbackName = "reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "reset", fallbackName = "reset", description = "Go back to your game's language")
     @PlayerOnly
     public void reset(Sender sender) {
         Player player = player(sender);
