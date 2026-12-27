@@ -32,7 +32,13 @@ dependencies {
 
 tasks.shadowJar {
     relocate("io.lettuce", "com.uxplima.lang.libs.lettuce")
-    relocate("reactor", "com.uxplima.lang.libs.reactor")
-    relocate("org.reactivestreams", "com.uxplima.lang.libs.reactivestreams")
-    relocate("io.netty", "com.uxplima.lang.libs.netty")
+    relocate("io.netty.resolver.dns", "com.uxplima.lang.libs.netty.resolver.dns")
+    relocate("io.netty.handler.codec.dns", "com.uxplima.lang.libs.netty.handler.codec.dns")
+    relocate("redis.clients.authentication", "com.uxplima.lang.libs.redisauth")
+    relocate("rebindAddress", "com.uxplima.lang.libs.rebindAddress")
+    dependencies {
+        exclude(dependency("io.netty:netty-(?!resolver-dns|codec-dns).*:.*"))
+        exclude(dependency("io.projectreactor:.*:.*"))
+        exclude(dependency("org.reactivestreams:.*:.*"))
+    }
 }

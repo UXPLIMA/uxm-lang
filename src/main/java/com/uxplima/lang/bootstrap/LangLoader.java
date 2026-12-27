@@ -11,6 +11,8 @@ import org.eclipse.aether.repository.RemoteRepository;
 
 public final class LangLoader implements PluginLoader {
 
+    private static final String REACTOR = "io.projectreactor:reactor-core:3.6.6";
+
     @Override
     public void classloader(PluginClasspathBuilder classpath) {
         MavenLibraryResolver resolver = new MavenLibraryResolver();
@@ -20,6 +22,7 @@ public final class LangLoader implements PluginLoader {
         for (String driver : StorageDrivers.coordinates()) {
             resolver.addDependency(new Dependency(new DefaultArtifact(driver), null));
         }
+        resolver.addDependency(new Dependency(new DefaultArtifact(REACTOR), null));
         classpath.addLibrary(resolver);
     }
 }
